@@ -1,0 +1,28 @@
+{% extends "announcements/base.html" %}
+{% block title %}{{ announcement.title }}{% endblock %}
+{% block content %}
+<h2>{{ announcement.title }}</h2>
+
+<p>
+  {{ first_sentence }}
+  <span id="more" style="display:none;"> {{ rest }} </span>
+</p>
+
+<button onclick="toggleContent()">Read more</button>
+
+<script>
+function toggleContent() {
+    let moreText = document.getElementById("more");
+    let btn = event.target;
+
+    if (moreText.style.display === "none") {
+        moreText.style.display = "inline";
+        btn.innerText = "Show less";
+    } else {
+        moreText.style.display = "none";
+        btn.innerText = "Read more";
+    }
+}
+</script>
+{% endblock %}
+Write to Ramcez James Fat

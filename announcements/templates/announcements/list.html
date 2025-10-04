@@ -1,0 +1,10 @@
+{% extends "announcements/base.html" %}
+{% block title %}Announcements{% endblock %}
+{% block content %}
+<h2>Announcements</h2>
+<ul>
+  {% for a in announcements %}
+    <li><a href="/announcements/{{ a.id }}/">{{ a.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}
